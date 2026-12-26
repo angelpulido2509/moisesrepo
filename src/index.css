@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas-bg: #F5F0E6;
+  --color-sidebar-bg: #111111;
+  --color-on-sidebar: #F5F0E6;
+  --color-accent: #B5122A;
+  --color-on-accent: #F5F0E6;
+  --color-warm-accent: #800020;
+  --color-on-warm-accent: #F5F0E6;
+  --color-warm-container: #F2E2E4;
+  --color-on-warm-container: #800020;
+  --color-success: #166534;
+  --color-on-success: #F5F0E6;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #92400E;
+  --color-on-warning: #F5F0E6;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-light-primary: #B5122A;
+  --color-light-on-primary: #F5F0E6;
+  --color-light-primary-container: #F7E1E4;
+  --color-light-on-primary-container: #800020;
+  --color-light-secondary: #111111;
+  --color-light-on-secondary: #F5F0E6;
+  --color-light-secondary-container: #E8E2D5;
+  --color-light-on-secondary-container: #111111;
+  --color-light-surface: #FCF9F2;
+  --color-light-on-surface: #111111;
+  --color-light-surface-container: #EFE9DC;
+  --color-light-on-surface-variant: #343434;
+  --color-light-surface-container-high: #E0D8C8;
+  --color-light-outline: #5C5852;
+  --color-light-outline-variant: #D5CCB9;
+  --color-light-error: #B5122A;
+  --color-light-on-error: #F5F0E6;
+  --color-light-error-container: #FADAD8;
+  --color-light-on-error-container: #800020;
+
+  --font-display: "Oswald", "Instrument Sans", sans-serif;
+  --font-headline: "Oswald", "Instrument Sans", sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #delivery-note-printable,
+  #delivery-note-printable *,
+  #cxc-statement-printable,
+  #cxc-statement-printable *,
+  #reports-printable,
+  #reports-printable *,
+  #vendor-catalog-printable,
+  #vendor-catalog-printable *,
+  #cash-cut-printable,
+  #cash-cut-printable * {
+    visibility: visible !important;
+  }
+
+  #delivery-note-printable,
+  #cash-cut-printable {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    padding: 4mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  #delivery-note-printable[data-print-format="thermal"],
+  #cash-cut-printable[data-print-format="thermal"] {
+    width: 78mm !important;
+    font-size: 11px !important;
+  }
+
+  #delivery-note-printable[data-print-format="letter"],
+  #cash-cut-printable[data-print-format="letter"] {
+    width: 100% !important;
+    max-width: 190mm !important;
+    font-size: 13px !important;
+  }
+
+  #cxc-statement-printable,
+  #reports-printable,
+  #vendor-catalog-printable {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 10px !important;
+  }
+
+  #cxc-statement-printable th,
+  #cxc-statement-printable td,
+  #reports-printable th,
+  #reports-printable td,
+  #vendor-catalog-printable th,
+  #vendor-catalog-printable td {
+    color: #000000 !important;
+    border-color: #cbd5e1 !important;
+    padding: 3px 6px !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+  }
+
+  #reports-printable p,
+  #vendor-catalog-printable p {
+    margin: 0 !important;
+    line-height: 1.25 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

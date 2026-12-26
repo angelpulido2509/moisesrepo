@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nota de Entrega / Comprobante — pos-repuestos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#EAF2F8',
+        'sidebar-bg': '#1D3557',
+        'on-sidebar': '#FFFFFF',
+        'accent': '#6EA8DA',
+        'on-accent': '#001C38',
+        'warm-accent': '#C8A27A',
+        'on-warm-accent': '#2B1700',
+        'warm-container': '#FFEEDF',
+        'on-warm-container': '#442B0D',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2C6CB0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E4FF',
+        'light-on-primary-container': '#001C38',
+        'light-secondary': '#1D3557',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E3FF',
+        'light-on-secondary-container': '#001B3C',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151D21',
+        'light-surface-container': '#F4F8FB',
+        'light-on-surface-variant': '#40484D',
+        'light-surface-container-high': '#DCE4EA',
+        'light-outline': '#70787D',
+        'light-outline-variant': '#DCE4EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col items-center p-gutter-xl gap-gutter-lg bg-canvas-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barra de acciones de comprobante -->
+    <header class="max-w-3xl w-full flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="#pos" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface-variant font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Volver al POS</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-secondary">Comprobante #00428</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+          <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Sync OK</span>
+        </span>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt</span>
+          <span>Imprimir 80mm</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+          <span>Imprimir Carta</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hoja de Nota de Entrega -->
+    <main class="max-w-3xl w-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Membrete -->
+      <div class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary">NOTA DE ENTREGA</h1>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Repuestos Automotrices Los Ruices C.A.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">RIF: J-40291834-2 · Av. Principal Los Ruices, Caracas</p>
+        </div>
+
+        <div class="flex flex-col items-end gap-gutter-xs">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">Nro. NE-00428</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Fecha: 19/12/2026 · 09:42 AM</span>
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warm-container text-on-warm-container border border-warm-accent font-mono text-mono-sm tabular-nums">Tasa BCV Congelada: Bs. 55,80</span>
+        </div>
+      </div>
+
+      <!-- Datos del Cliente -->
+      <section aria-label="Datos del cliente" class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-md grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cliente / Razón Social</span>
+          <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Taller Los Ruices C.A.</p>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">RIF / Cédula</span>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface">J-40291834-2</p>
+        </div>
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cajero / Turno</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Carlos Mendoza · Turno #04</p>
+        </div>
+      </section>
+
+      <!-- Tabla de ítems con OEM -->
+      <section aria-label="Detalle de repuestos">
+        <table class="w-full text-left border-collapse border border-light-outline-variant rounded overflow-hidden">
+          <thead>
+            <tr class="bg-light-surface-container border-b border-light-outline-variant">
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Cant.</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Código OEM</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Descripción</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">P. Unit USD</th>
+              <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">Total USD</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant">
+            <tr>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">1</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">04465-02390</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md">Pastillas Freno Delanteras · Brembo</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$38.00</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$38.00</td>
+            </tr>
+            <tr>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">2</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">96395221</td>
+              <td class="px-gutter-md py-gutter-sm font-body text-body-md">Filtro de Aceite Blindado · ACDelco</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$8.50</td>
+              <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$17.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Desglose de Pagos Mixtos y Totales -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg pt-gutter-md border-t border-light-outline-variant">
+        <section aria-label="Desglose de pagos" class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Desglose de Pagos Mixtos</span>
+          <div class="flex justify-between font-mono text-mono-sm">
+            <span>Zelle (USD) · Ref. ZL-992014</span>
+            <span class="tabular-nums">$40.00</span>
+          </div>
+          <div class="flex justify-between font-mono text-mono-sm">
+            <span>Pago Móvil (VES) · Ref. 849201</span>
+            <span class="tabular-nums">Bs. 1.328,04 ($23.80)</span>
+          </div>
+        </section>
+
+        <section aria-label="Totales" class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex justify-between font-body text-body-sm"><span>Subtotal USD:</span><span class="font-mono tabular-nums">$55.00</span></div>
+          <div class="flex justify-between font-body text-body-sm"><span>IVA (16%):</span><span class="font-mono tabular-nums">$8.80</span></div>
+          <div class="flex justify-between font-headline text-headline-md text-light-secondary pt-gutter-xs border-t border-light-outline-variant"><span>Total USD:</span><span class="tabular-nums">$63.80</span></div>
+          <div class="flex justify-between font-mono text-mono-sm text-on-warm-container"><span>Equivalente Bs. BCV:</span><span class="tabular-nums">Bs. 3.560,04</span></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

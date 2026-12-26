@@ -1,0 +1,478 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquidación de Venta — pos-repuestos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#EAF2F8',
+        'sidebar-bg': '#1D3557',
+        'on-sidebar': '#FFFFFF',
+        'accent': '#6EA8DA',
+        'on-accent': '#001C38',
+        'warm-accent': '#C8A27A',
+        'on-warm-accent': '#2B1700',
+        'warm-container': '#FFEEDF',
+        'on-warm-container': '#442B0D',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2C6CB0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E4FF',
+        'light-on-primary-container': '#001C38',
+        'light-secondary': '#1D3557',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E3FF',
+        'light-on-secondary-container': '#001B3C',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151D21',
+        'light-surface-container': '#F4F8FB',
+        'light-on-surface-variant': '#40484D',
+        'light-surface-container-high': '#DCE4EA',
+        'light-outline': '#70787D',
+        'light-outline-variant': '#DCE4EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+
+  <!-- Fondo POS con overlay oscuro suave -->
+  <div class="min-h-[1024px] relative flex items-center justify-center p-gutter-lg md:p-gutter-xl bg-canvas-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Backdrop simulando POS de fondo -->
+    <div aria-hidden="true" class="fixed inset-0 bg-sidebar-bg opacity-55"></div>
+
+    <!-- Contenedor Modal: Liquidación de Venta -->
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="relative z-10 w-full max-w-4xl bg-light-surface border border-light-outline-variant rounded-lg flex flex-col overflow-hidden">
+      <!-- Encabezado del Modal -->
+      <header class="px-gutter-xl py-gutter-lg bg-light-surface border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <h1 id="modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary">Liquidación de Venta</h1>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant tabular-nums">Orden #00428</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cliente:</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Taller Los Ruices C.A. · J-40291834-2</span>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warm-container text-on-warm-container border border-warm-accent">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Crédito CxC activo</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- Tasa BCV congelada del turno -->
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warm-container text-on-warm-container border border-warm-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">BCV Turno #04: Bs. 55,80</span>
+          </div>
+
+          <!-- Toggle Pago Simple / Pago Mixto -->
+          <div role="tablist" aria-label="Modalidad de pago" class="inline-flex p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+            <button id="tab-simple" type="button" role="tab" aria-selected="false" class="px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pago Simple</span>
+            </button>
+            <button id="tab-mixto" type="button" role="tab" aria-selected="true" class="px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pago Mixto</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cuerpo del Modal -->
+      <div class="p-gutter-xl flex flex-col gap-gutter-lg bg-light-surface-container">
+
+        <!-- Bloque de Resumen -->
+        <section aria-label="Resumen de liquidación" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total USD</span>
+            <span id="summary-total-usd" data-design-text-token="display-md" class="font-display text-display-md text-light-secondary tabular-nums">$63.80</span>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Equivalente Bs. (BCV)</span>
+            <span id="summary-total-bs" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">Bs. 3.560,04</span>
+          </div>
+
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Restante por cubrir</span>
+              <span id="rounding-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warm-container text-on-warm-container border border-warm-accent">
+                <span data-design-text-token="label-sm" class="font-mono text-mono-sm tabular-nums">Redondeo +$0.01</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="remaining-usd" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">$23.80</span>
+              <span id="remaining-bs" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Bs. 1.328,04</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Selector de Métodos de Pago (Solo 2 grupos: Bolívares VES y Dólares USD) -->
+        <section aria-label="Métodos de pago" class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- Grupo Bolívares (VES) -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Bolívares (VES · BCV)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Bs.</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" data-method="Pago Móvil" data-currency="VES" class="method-btn px-gutter-sm py-gutter-sm rounded border border-light-primary bg-light-primary-container text-light-on-primary-container flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">smartphone</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Pago Móvil</span>
+                </button>
+                <button type="button" data-method="Punto de Venta" data-currency="VES" class="method-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Punto Venta</span>
+                </button>
+                <button type="button" data-method="Efectivo (Bs.)" data-currency="VES" class="method-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Efectivo Bs.</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Grupo Dólares (USD) -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">Dólares (USD)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">$ USD</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" data-method="Efectivo (USD)" data-currency="USD" class="method-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">attach_money</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Efectivo USD</span>
+                </button>
+                <button type="button" data-method="Zelle" data-currency="USD" class="method-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Zelle</span>
+                </button>
+                <button type="button" data-method="Binance Pay / USDT" data-currency="USD" class="method-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary flex flex-col items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_bitcoin</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Binance / USDT</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL PAGO SIMPLE -->
+          <div id="panel-simple" hidden class="pt-gutter-md border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-end">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="simple-amount" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Monto recibido (<span id="simple-currency-label">VES</span>)</label>
+              <input id="simple-amount" type="number" step="0.01" value="3560.04" class="w-full bg-light-surface-container border border-light-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0 tabular-nums">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="simple-ref" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Referencia <span id="simple-ref-req">(Requerida)</span></label>
+              <input id="simple-ref" type="text" placeholder="Ej. 00491823" class="w-full bg-light-surface-container border border-light-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded px-gutter-md py-gutter-sm flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Vuelto calculado</span>
+              <span id="simple-change" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">$0.00</span>
+            </div>
+          </div>
+
+          <!-- PANEL PAGO MIXTO -->
+          <div id="panel-mixto" class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+            <!-- Barra rápida para agregar fracción -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end bg-light-surface-container p-gutter-md rounded border border-light-outline-variant">
+              <div class="md:col-span-4 flex flex-col gap-gutter-xs">
+                <label for="mixto-amount" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Monto (<span id="mixto-method-label">Pago Móvil · VES</span>)</label>
+                <input id="mixto-amount" type="number" step="0.01" value="1328.04" class="w-full bg-light-surface border border-light-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0 tabular-nums">
+              </div>
+
+              <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+                <label for="mixto-ref" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Referencia</label>
+                <input id="mixto-ref" type="text" placeholder="Nro. Ref." value="849201" class="w-full bg-light-surface border border-light-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              </div>
+
+              <div class="md:col-span-3">
+                <button id="load-remaining-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface border border-accent text-light-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Cargar saldo restante</span>
+                </button>
+              </div>
+
+              <div class="md:col-span-2">
+                <button id="add-line-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Agregar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista de líneas agregadas -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pagos registrados en esta orden</span>
+              <div id="mixto-lines" class="flex flex-col gap-gutter-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Mensaje de confirmación -->
+        <div id="modal-feedback" hidden class="px-gutter-lg py-gutter-sm rounded bg-success-container text-on-success-container border border-light-outline-variant flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+          <span id="modal-feedback-text" data-design-text-token="label-md" class="font-label text-label-md"></span>
+        </div>
+      </div>
+
+      <!-- Pie del Modal -->
+      <footer class="px-gutter-xl py-gutter-lg bg-light-surface border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+        <button id="cancel-btn" type="button" class="px-gutter-lg py-gutter-md rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancelar</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="credit-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded bg-warm-container border border-warm-accent text-on-warm-container hover:opacity-90 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Emitir a Crédito (CxC)</span>
+          </button>
+
+          <button id="confirm-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary hover:bg-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirmar Cobro</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const BCV_RATE = 55.80;
+      const TOTAL_USD = 63.80;
+      let mode = 'mixto';
+      let selectedMethod = 'Pago Móvil';
+      let selectedCurrency = 'VES';
+
+      const lines = [
+        { id: 1, currency: 'USD', method: 'Zelle', amount: 40.00, ref: 'ZL-992014' }
+      ];
+
+      function fmtBs(usd) {
+        return 'Bs. ' + (usd * BCV_RATE).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function getCoveredUsd() {
+        if (mode === 'simple') {
+          const raw = parseFloat(document.getElementById('simple-amount').value) || 0;
+          return selectedCurrency === 'VES' ? raw / BCV_RATE : raw;
+        }
+        return lines.reduce((sum, l) => sum + (l.currency === 'VES' ? l.amount / BCV_RATE : l.amount), 0);
+      }
+
+      function updateSummary() {
+        const covered = getCoveredUsd();
+        const diff = TOTAL_USD - covered;
+        const remaining = Math.max(0, diff);
+        document.getElementById('remaining-usd').textContent = '$' + remaining.toFixed(2);
+        document.getElementById('remaining-bs').textContent = fmtBs(remaining);
+
+        const roundingBadge = document.getElementById('rounding-badge');
+        roundingBadge.hidden = Math.abs(diff) > 0.02 || remaining > 0;
+
+        if (mode === 'simple') {
+          const changeUsd = Math.max(0, covered - TOTAL_USD);
+          document.getElementById('simple-change').textContent = '$' + changeUsd.toFixed(2) + ' · ' + fmtBs(changeUsd);
+        }
+      }
+
+      function renderLines() {
+        const container = document.getElementById('mixto-lines');
+        if (lines.length === 0) {
+          container.innerHTML = '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant py-gutter-sm">Sin pagos parciales agregados.</p>';
+        } else {
+          container.innerHTML = lines.map(l => {
+            const amountLabel = l.currency === 'VES'
+              ? 'Bs. ' + l.amount.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ($' + (l.amount / BCV_RATE).toFixed(2) + ')'
+              : '$' + l.amount.toFixed(2) + ' (' + fmtBs(l.amount) + ')';
+            return `
+              <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-surface-container border border-light-outline-variant">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span data-design-text-token="label-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-primary-container text-light-on-primary-container">${l.currency}</span>
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">${l.method}</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">${l.ref || 'Sin ref.'}</span>
+                </div>
+                <div class="flex items-center gap-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">${amountLabel}</span>
+                  <button type="button" data-del-line="${l.id}" aria-label="Eliminar línea" class="w-8 h-8 rounded text-light-on-surface-variant hover:text-light-error flex items-center justify-center">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+        updateSummary();
+      }
+
+      document.getElementById('tab-simple').addEventListener('click', () => {
+        mode = 'simple';
+        document.getElementById('tab-simple').className = 'px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary transition-colors duration-state-change';
+        document.getElementById('tab-mixto').className = 'px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        document.getElementById('panel-simple').hidden = false;
+        document.getElementById('panel-mixto').hidden = true;
+        updateSummary();
+      });
+
+      document.getElementById('tab-mixto').addEventListener('click', () => {
+        mode = 'mixto';
+        document.getElementById('tab-mixto').className = 'px-gutter-md py-gutter-xs rounded bg-light-secondary text-light-on-secondary transition-colors duration-state-change';
+        document.getElementById('tab-simple').className = 'px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        document.getElementById('panel-mixto').hidden = false;
+        document.getElementById('panel-simple').hidden = true;
+        renderLines();
+      });
+
+      document.querySelectorAll('.method-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMethod = btn.dataset.method;
+          selectedCurrency = btn.dataset.currency;
+          document.querySelectorAll('.method-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'method-btn px-gutter-sm py-gutter-sm rounded border border-light-primary bg-light-primary-container text-light-on-primary-container flex flex-col items-center gap-gutter-xs transition-colors duration-state-change'
+              : 'method-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary flex flex-col items-center gap-gutter-xs transition-colors duration-state-change';
+          });
+          document.getElementById('simple-currency-label').textContent = selectedCurrency;
+          document.getElementById('mixto-method-label').textContent = selectedMethod + ' · ' + selectedCurrency;
+          const isCash = selectedMethod.includes('Efectivo');
+          document.getElementById('simple-ref-req').textContent = isCash ? '(Opcional)' : '(Requerida)';
+          updateSummary();
+        });
+      });
+
+      document.getElementById('simple-amount').addEventListener('input', updateSummary);
+
+      document.getElementById('load-remaining-btn').addEventListener('click', () => {
+        const remainingUsd = Math.max(0, TOTAL_USD - getCoveredUsd());
+        const val = selectedCurrency === 'VES' ? (remainingUsd * BCV_RATE).toFixed(2) : remainingUsd.toFixed(2);
+        document.getElementById('mixto-amount').value = val;
+      });
+
+      document.getElementById('add-line-btn').addEventListener('click', () => {
+        const amt = parseFloat(document.getElementById('mixto-amount').value) || 0;
+        if (amt <= 0) return;
+        const ref = document.getElementById('mixto-ref').value.trim();
+        lines.push({ id: Date.now(), currency: selectedCurrency, method: selectedMethod, amount: amt, ref });
+        document.getElementById('mixto-amount').value = '';
+        document.getElementById('mixto-ref').value = '';
+        renderLines();
+      });
+
+      document.addEventListener('click', (e) => {
+        const del = e.target.closest('[data-del-line]');
+        if (del) {
+          const id = Number(del.dataset.delLine);
+          const idx = lines.findIndex(l => l.id === id);
+          if (idx > -1) lines.splice(idx, 1);
+          renderLines();
+        }
+      });
+
+      function showModalMsg(text) {
+        const box = document.getElementById('modal-feedback');
+        document.getElementById('modal-feedback-text').textContent = text;
+        box.hidden = false;
+      }
+
+      document.getElementById('confirm-btn').addEventListener('click', () => {
+        showModalMsg('Cobro confirmado para Orden #00428 · Comprobante emitido.');
+      });
+
+      document.getElementById('credit-btn').addEventListener('click', () => {
+        showModalMsg('Orden #00428 registrada en Cuentas por Cobrar (CxC) a Taller Los Ruices C.A.');
+      });
+
+      renderLines();
+    })();
+  </script>
+
+
+</body></html>

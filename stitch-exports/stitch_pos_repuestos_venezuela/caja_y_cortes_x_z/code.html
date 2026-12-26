@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caja y Cortes X / Z — pos-repuestos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#EAF2F8',
+        'sidebar-bg': '#1D3557',
+        'on-sidebar': '#FFFFFF',
+        'accent': '#6EA8DA',
+        'on-accent': '#001C38',
+        'warm-accent': '#C8A27A',
+        'on-warm-accent': '#2B1700',
+        'warm-container': '#FFEEDF',
+        'on-warm-container': '#442B0D',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2C6CB0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E4FF',
+        'light-on-primary-container': '#001C38',
+        'light-secondary': '#1D3557',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E3FF',
+        'light-on-secondary-container': '#001B3C',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151D21',
+        'light-surface-container': '#F4F8FB',
+        'light-on-surface-variant': '#40484D',
+        'light-surface-container-high': '#DCE4EA',
+        'light-outline': '#70787D',
+        'light-outline-variant': '#DCE4EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar izquierdo -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] bg-sidebar-bg text-on-sidebar flex flex-col items-center justify-between py-gutter-lg border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-full flex flex-col items-center gap-gutter-lg">
+        <div class="w-11 h-11 rounded-md bg-light-primary flex items-center justify-center border border-accent" title="pos-repuestos">
+          <span class="material-symbols-outlined text-on-sidebar text-headline-md" aria-hidden="true">precision_manufacturing</span>
+        </div>
+        <nav class="w-full flex flex-col items-center gap-gutter-sm px-gutter-xs">
+          <a href="#pos" class="w-full py-gutter-sm px-gutter-xs rounded bg-light-primary text-light-on-primary flex flex-col items-center gap-gutter-xs border-l-2 border-accent">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">POS</span>
+          </a>
+          <a href="#cxc" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">CxC</span>
+          </a>
+          <a href="#compras" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Compras</span>
+          </a>
+          <a href="#cxp" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">CxP/Gastos</span>
+          </a>
+          <a href="#admin" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Contenido -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Barra superior -->
+      <header class="bg-light-surface border-b border-light-outline-variant px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary">Apertura de Caja y Cortes X / Z</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container">Turno #04 · Abierto 08:00 AM</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warm-container text-on-warm-container border border-warm-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">BCV Congelado: Bs. 55,80</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warm-accent">
+            <span class="w-2 h-2 rounded-full bg-warning" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2 Pendientes</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Banner de advertencia de cola pendiente y bloqueo por error real -->
+        <section aria-label="Estado de sincronización de cierre" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+          <div class="bg-warm-container border border-warm-accent rounded-md p-gutter-md flex items-start gap-gutter-sm text-on-warm-container">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">sync_problem</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Cola offline pendiente (2 operaciones)</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Hay 1 venta y 1 abono CxC en cola local. Se recomienda sincronizar antes de ejecutar el Corte Z definitivo.</span>
+            </div>
+          </div>
+
+          <div class="bg-light-error-container border border-light-error rounded-md p-gutter-md flex items-start justify-between gap-gutter-sm text-light-on-error-container">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">block</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm">Bloqueo de Corte Z por error de sincronización</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">1 registro con conflicto de correlativo en servidor. Resuelve en Admin &gt; Auditoría para habilitar Corte Z.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Columna izquierda: Apertura + Corte X en vivo -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <!-- Fondo Inicial -->
+            <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Fondo Inicial de Caja</h2>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Caja 1 · Carlos Mendoza</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Efectivo Inicial USD</span>
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">$120.00</span>
+                </div>
+                <div class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Efectivo Inicial Bs. (VES)</span>
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">Bs. 2.500,00</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Corte X en vivo por método y moneda -->
+            <section class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Corte X en Vivo (Por Método y Moneda)</h2>
+                <button type="button" class="px-gutter-md py-gutter-xs rounded bg-light-surface-container border border-light-outline-variant text-light-primary font-label text-label-sm">Actualizar Corte X</button>
+              </div>
+
+              <div class="overflow-hidden border border-light-outline-variant rounded">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-light-surface-container border-b border-light-outline-variant">
+                      <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Grupo / Método</th>
+                      <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Ops.</th>
+                      <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">Monto Original</th>
+                      <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">Equiv. USD</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant">
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-md">Efectivo (USD)</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">8</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$485.00</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$485.00</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-md">Zelle (USD)</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">5</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$310.50</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$310.50</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-md">Binance Pay / USDT</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">2</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$145.00</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$145.00</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-md">Pago Móvil (VES)</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">11</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">Bs. 18.414,00</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$330.00</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-gutter-sm font-body text-body-md">Punto de Venta (VES)</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm tabular-nums">6</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">Bs. 9.207,00</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right tabular-nums">$165.00</td>
+                    </tr>
+                    <tr class="bg-warm-container">
+                      <td class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-warm-container">Ajuste de redondeo BCV</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-warm-container tabular-nums">3</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-on-warm-container tabular-nums">+Bs. 1,12</td>
+                      <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-right text-on-warm-container tabular-nums">+$0.02</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Columna derecha: Vista previa imprimible Corte Z (80mm / Carta) -->
+          <aside class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Corte Z Imprimible</h2>
+              <div class="inline-flex p-gutter-xs rounded bg-light-surface-container border border-light-outline-variant gap-gutter-xs">
+                <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-secondary text-light-on-secondary font-label text-label-sm">80mm</button>
+                <button type="button" class="px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant font-label text-label-sm">Carta</button>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded p-gutter-lg font-mono text-mono-sm flex flex-col gap-gutter-xs">
+              <p class="text-center font-title text-title-sm text-light-secondary">REPUESTOS LOS RUICES C.A.</p>
+              <p class="text-center text-light-on-surface-variant">RIF: J-40291834-2 · CORTE Z #004</p>
+              <p class="text-center text-light-on-surface-variant">Tasa BCV Turno: Bs. 55,80 / $</p>
+              <div class="border-t border-light-outline-variant my-gutter-xs"></div>
+              <div class="flex justify-between"><span>Ventas Totales (32):</span><span class="tabular-nums">$1.435,50</span></div>
+              <div class="flex justify-between"><span>Total Bs. BCV:</span><span class="tabular-nums">Bs. 80.100,90</span></div>
+              <div class="flex justify-between"><span>Ajuste Redondeo:</span><span class="tabular-nums">+$0.02</span></div>
+              <div class="flex justify-between"><span>Créditos CxC Emitidos:</span><span class="tabular-nums">$210.00</span></div>
+              <div class="border-t border-light-outline-variant my-gutter-xs"></div>
+              <div class="flex justify-between font-label text-label-md text-light-secondary"><span>Neto en Caja USD:</span><span class="tabular-nums">$1.060,50</span></div>
+              <div class="flex justify-between font-label text-label-md text-light-secondary"><span>Neto Bancos VES:</span><span class="tabular-nums">Bs. 27.621,00</span></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+                <span>Imprimir Corte X</span>
+              </button>
+              <button type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-high text-light-on-surface-variant font-label text-label-md cursor-not-allowed" title="Bloqueado por error de sincronización">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                <span>Cerrar Corte Z</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CxC — Cuentas por Cobrar — pos-repuestos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'canvas-bg': '#EAF2F8',
+        'sidebar-bg': '#1D3557',
+        'on-sidebar': '#FFFFFF',
+        'accent': '#6EA8DA',
+        'on-accent': '#001C38',
+        'warm-accent': '#C8A27A',
+        'on-warm-accent': '#2B1700',
+        'warm-container': '#FFEEDF',
+        'on-warm-container': '#442B0D',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2C6CB0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D3E4FF',
+        'light-on-primary-container': '#001C38',
+        'light-secondary': '#1D3557',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E3FF',
+        'light-on-secondary-container': '#001B3C',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#151D21',
+        'light-surface-container': '#F4F8FB',
+        'light-on-surface-variant': '#40484D',
+        'light-surface-container-high': '#DCE4EA',
+        'light-outline': '#70787D',
+        'light-outline-variant': '#DCE4EA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-canvas-bg text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-canvas-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Sidebar izquierdo -->
+    <aside aria-label="Navegación principal" class="w-20 shrink-0 min-h-[1024px] bg-sidebar-bg text-on-sidebar flex flex-col items-center justify-between py-gutter-lg border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-full flex flex-col items-center gap-gutter-lg">
+        <div class="w-11 h-11 rounded-md bg-light-primary flex items-center justify-center border border-accent" title="pos-repuestos">
+          <span class="material-symbols-outlined text-on-sidebar text-headline-md" aria-hidden="true">precision_manufacturing</span>
+        </div>
+        <nav class="w-full flex flex-col items-center gap-gutter-sm px-gutter-xs">
+          <a href="#pos" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">point_of_sale</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">POS</span>
+          </a>
+          <a href="#cxc" aria-current="page" class="w-full py-gutter-sm px-gutter-xs rounded bg-light-primary text-light-on-primary flex flex-col items-center gap-gutter-xs border-l-2 border-accent">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">CxC</span>
+          </a>
+          <a href="#compras" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Compras</span>
+          </a>
+          <a href="#cxp" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">account_balance_wallet</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">CxP/Gastos</span>
+          </a>
+          <a href="#admin" class="w-full py-gutter-sm px-gutter-xs rounded text-on-sidebar hover:bg-light-primary flex flex-col items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-light-surface border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary">Cuentas por Cobrar (CxC)</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container">Cero FIFO ciego · Por factura</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-warm-container text-on-warm-container border border-warm-accent">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">currency_exchange</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">BCV: Bs. 55,80</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sync OK</span>
+          </div>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span>Exportar CSV</span>
+          </button>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">print</span>
+            <span>Imprimir relación</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- KPIs CxC -->
+        <section aria-label="Indicadores CxC" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Total Pendiente USD</span>
+            <span data-design-text-token="display-md" class="font-display text-display-md text-light-secondary tabular-nums">$1,840.00</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Bs. 102.672,00 BCV</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">Facturas Vencidas</span>
+            <span data-design-text-token="display-md" class="font-display text-display-md text-light-error tabular-nums">$520.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 facturas con mora</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warm-container">Abonadas Atrasadas</span>
+            <span data-design-text-token="display-md" class="font-display text-display-md text-on-warm-container tabular-nums">$310.00</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">partially_paid + is_past_due</span>
+          </div>
+          <div class="bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Cola Offline CxC</span>
+            <span data-design-text-token="display-md" class="font-display text-display-md text-light-primary tabular-nums">1</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Abono local por sincronizar</span>
+          </div>
+        </section>
+
+        <!-- Barra de acciones rápidas + Nota de Crédito obligatoria por factura -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Tabla de facturas CxC -->
+          <div class="lg:col-span-8 bg-light-surface border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Facturas a Crédito</h2>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">+ Alta Cliente / Factura</button>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-light-surface-container border-b border-light-outline-variant">
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Factura / Cliente</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Estado</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant text-right">Saldo USD / Bs.</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant">Acciones</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-gutter-md">
+                    <p class="font-mono text-mono-sm text-light-secondary">#FAC-00412</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Taller Los Ruices C.A. · Vence 12/12</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <div class="flex flex-wrap gap-gutter-xs">
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Abonada</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Atrasada</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <p class="font-mono text-mono-md text-light-on-surface tabular-nums">$310.00</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Bs. 17.298,00</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">Abonar a factura</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md">
+                    <p class="font-mono text-mono-sm text-light-secondary">#FAC-00419</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">AutoServicios Miranda · Vence 10/12</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Atrasada</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <p class="font-mono text-mono-md text-light-on-surface tabular-nums">$520.00</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Bs. 29.016,00</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">Abonar a factura</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-gutter-md">
+                    <p class="font-mono text-mono-sm text-light-secondary">#FAC-00425</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant">Inversiones Caroni · Vence 28/12</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Al día</span>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md text-right">
+                    <p class="font-mono text-mono-md text-light-on-surface tabular-nums">$1,010.00</p>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Bs. 56.358,00</p>
+                  </td>
+                  <td class="px-gutter-md py-gutter-md">
+                    <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary font-label text-label-sm">Abonar a factura</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Panel lateral: Nota de Crédito amarrada a factura -->
+          <aside class="lg:col-span-4 bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary">Emitir Nota de Crédito</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Toda devolución debe asociarse obligatoriamente a una factura específica (sin FIFO ciego).</p>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="nc-invoice" class="font-label text-label-sm text-light-on-surface-variant">Factura destino (Obligatoria)</label>
+              <select id="nc-invoice" class="w-full bg-light-surface-container border border-light-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface">
+                <option>#FAC-00412 · Taller Los Ruices ($310.00)</option>
+                <option>#FAC-00419 · AutoServicios Miranda ($520.00)</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="nc-amount" class="font-label text-label-sm text-light-on-surface-variant">Monto Nota de Crédito (USD)</label>
+              <input id="nc-amount" type="number" value="38.00" class="w-full bg-light-surface-container border border-light-outline-variant rounded px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums">
+            </div>
+
+            <label class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-light-surface-container border border-light-outline-variant cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface">Reingresar repuestos al inventario (restock_items)</span>
+            </label>
+
+            <button type="button" class="w-full px-gutter-lg py-gutter-md rounded bg-light-primary text-light-on-primary font-label text-label-lg">Aplicar Nota de Crédito</button>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>
